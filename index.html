@@ -9,8 +9,8 @@
   <link rel="icon" type="image/svg+xml" href="assets/boussole.svg">
   <link rel="preload" href="fonts/CormorantGaramond_700Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="fonts/CormorantGaramond_700Bold_Italic.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css?v=central1">
-  <script defer src="site.js?v=central1"></script>
+  <link rel="stylesheet" href="style.css?v=atlas2">
+  <script defer src="site.js?v=atlas2"></script>
 <script defer src="identite.js"></script>
 </head>
 <body>
@@ -26,6 +26,7 @@
       <a href="#expertises">Expertises</a>
       <a href="#collectivites">Collectivités</a>
       <a href="#applications">Applications</a>
+      <a href="#realisations">Réalisations</a>
       <a href="#contact" class="btn contact-btn"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="4.25" width="19" height="15.5" rx="1.8"/><path d="m3.3 5.3 8.7 7 8.7-7"/></svg>Nous contacter</a>
     </nav>
   </div>
@@ -139,8 +140,64 @@
 <details><summary>Eau, assainissement et patrimoine<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>Reliez chaque ouvrage à sa fiche descriptive. Retrouvez une canalisation, préparez un entretien ou tenez à jour le plan d’un cimetière.</p></details>
 <details><summary>Plans et prises de vues aériennes<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>Superposez vos plans à une photographie aérienne et repérez les secteurs à actualiser. Nous pouvons aussi étudier l’intérêt de prises de vues par drone pour votre projet.</p></details></div>
       <a class="btn" href="#contact" data-topic="Application métier"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="4.25" width="19" height="15.5" rx="1.8"/><path d="m3.3 5.3 8.7 7 8.7-7"/></svg>Décrire mon projet</a>
+      <a class="text-link see-work" href="#realisations">Voir nos réalisations</a>
     </div>
     <div class="map-detail" aria-hidden="true"></div>
+  </section>
+  <section class="portfolio shell" id="realisations" data-page="realisations" aria-labelledby="titre-realisations" hidden>
+    <h1 class="ornate" id="titre-realisations"><i></i>Nos réalisations<i></i></h1>
+    <p class="portfolio-guide">Agrandissez un aperçu ou ouvrez l’application dans un nouvel onglet.</p>
+    <div class="works">
+      <article class="work" aria-labelledby="titre-florensac">
+        <button type="button" class="work-pic" aria-label="Agrandir l’aperçu de Cadastre de Florensac" aria-haspopup="dialog">
+          <img loading="lazy" decoding="async" src="assets/realisations/florensac.jpg" width="1363" height="936" alt="Parcelles du centre de Florensac et zonage du PLU sur photographie aérienne">
+          <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+        </button>
+        <div class="work-text">
+          <p class="work-theme">Foncier</p>
+          <h2 id="titre-florensac">Cadastre de Florensac</h2>
+          <p>Retrouvez une parcelle par son adresse et superposez le zonage du PLU à la vue aérienne.</p>
+          <a class="work-go" href="https://geofrancesig.github.io/Cadastre_FLORENSAC/" target="_blank" rel="noopener" aria-label="Ouvrir l’application Cadastre de Florensac dans un nouvel onglet">Ouvrir l’application <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+      </article>
+      <article class="work" aria-labelledby="titre-beziers">
+        <button type="button" class="work-pic" aria-label="Agrandir l’aperçu de Cadastre de Béziers" aria-haspopup="dialog">
+          <img loading="lazy" decoding="async" src="assets/realisations/beziers.jpg" width="1363" height="936" alt="Plan IGN du centre de Béziers avec parcelles, bâtiments et secteurs d’urbanisme">
+          <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+        </button>
+        <div class="work-text">
+          <p class="work-theme">Urbanisme</p>
+          <h2 id="titre-beziers">Cadastre de Béziers</h2>
+          <p>Repérez les bâtiments, consultez le zonage du centre historique et exportez une fiche parcellaire.</p>
+          <a class="work-go" href="https://geofrancesig.github.io/Cadastre_BEZIERS/" target="_blank" rel="noopener" aria-label="Ouvrir l’application Cadastre de Béziers dans un nouvel onglet">Ouvrir l’application <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+      </article>
+      <article class="work" aria-labelledby="titre-herault-risques">
+        <button type="button" class="work-pic" aria-label="Agrandir l’aperçu de Hérault Risques" aria-haspopup="dialog">
+          <img loading="lazy" decoding="async" src="assets/realisations/herault-risques.jpg" width="1363" height="936" alt="Carte des intercommunalités et console de consultation des risques dans l’Hérault">
+          <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+        </button>
+        <div class="work-text">
+          <p class="work-theme">Prévention · Démo</p>
+          <h2 id="titre-herault-risques">Hérault Risques</h2>
+          <p>Sélectionnez une commune pour retrouver ses plans de prévention des risques.</p>
+          <a class="work-go" href="https://geofrancesig.github.io/Herault-risques/" target="_blank" rel="noopener" aria-label="Ouvrir l’application Hérault Risques dans un nouvel onglet">Ouvrir l’application <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+      </article>
+      <article class="work" aria-labelledby="titre-montceau">
+        <button type="button" class="work-pic" aria-label="Agrandir l’aperçu de Montceau-les-Mines" aria-haspopup="dialog">
+          <img loading="lazy" decoding="async" src="assets/realisations/montceau.jpg" width="1348" height="926" alt="Tableau de bord des quartiers avec la répartition par âge du centre-ville">
+          <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+        </button>
+        <div class="work-text">
+          <p class="work-theme">Démographie</p>
+          <h2 id="titre-montceau">Montceau-les-Mines</h2>
+          <p>Comparez l’âge moyen des habitants et la répartition par tranche d’âge d’un quartier à l’autre.</p>
+          <a class="work-go" href="https://geofrancesig.github.io/Geofrancesig-Montceau_Maquette_electorale/" target="_blank" rel="noopener" aria-label="Ouvrir l’application Montceau-les-Mines dans un nouvel onglet">Ouvrir l’application <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+      </article>
+    </div>
+    <div class="portfolio-contact"><h2>Un projet pour votre territoire ?</h2><a class="btn" href="#contact" data-topic="Application cartographique">Parlons de votre projet</a></div>
   </section>
   <section class="chapter shell split contact" data-page="contact" id="contact" aria-labelledby="titre-contact" hidden>
     <div>
@@ -168,7 +225,8 @@
 <footer>
   <div class="shell foot-row" id="documentation" tabindex="-1">
     <div><a href="#accueil" class="wordmark"><img width="44" height="44" src="assets/boussole.svg" alt=""><span>GEOFRANCE<b>SIG</b></span></a>
-    <p>La géomatique au service de vos métiers</p></div>
+    <p>La géomatique au service de vos métiers</p>
+    <a href="#realisations">Nos réalisations</a></div>
     <div><h2>Documentation</h2>
       <a href="presentation.pdf" download="GEOFRANCESIG-presentation.pdf">Présentation de GEOFRANCESIG (PDF)</a>
       <a href="collectivites.pdf" download="GEOFRANCESIG-collectivites.pdf">Guide des collectivités (PDF)</a>
@@ -182,6 +240,18 @@
     <button id="info" type="button">Informations et confidentialité</button>
   </div>
 </footer>
+<dialog id="gallery" aria-labelledby="gallery-title">
+  <div class="gallery-head"><h2 id="gallery-title" aria-live="polite"></h2>
+    <form method="dialog"><button type="button" class="tool" id="gallery-zoom" aria-label="Zoom sur la carte" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></button><button class="tool" aria-label="Fermer l’aperçu" autofocus><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form>
+  </div>
+  <div class="gallery-canvas"><img id="gallery-image" alt=""></div>
+  <div class="gallery-foot">
+    <div><button class="tool" id="gallery-prev" aria-label="Réalisation précédente"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+    <span id="gallery-page"></span>
+    <button class="tool" id="gallery-next" aria-label="Réalisation suivante"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
+    <a class="work-go" target="_blank" rel="noopener">Ouvrir l’application <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+</dialog>
 <dialog id="reader" aria-labelledby="reader-title">
   <div class="read-head">
     <h2 id="reader-title">Présentation</h2>

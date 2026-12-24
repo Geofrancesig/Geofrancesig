@@ -7,7 +7,7 @@ const navLinks = all('#primary a, .quick');
 const labels = {
   accueil: 'Cartographie, conseil SIG et formation QGIS', presentation: 'Présentation',
   expertises: 'Nos expertises', collectivites: 'Collectivités', applications: 'Applications métiers',
-  contact: 'Contact', documentation: 'Documentation'
+  realisations: 'Nos réalisations', contact: 'Contact', documentation: 'Documentation'
 };
 const contactForm = one('#contactform');
 const notice = one('#notice');
@@ -298,3 +298,49 @@ contactForm.addEventListener('input',()=>{
   one('#draft').hidden=true;
   notice.textContent='Votre messagerie s’ouvrira avec un brouillon. Vous pourrez le relire avant l’envoi.';
 });
+
+// Les liens et les légendes sont partagés avec les fiches de la galerie.
+const gallery=one('#gallery');
+const works=all('#realisations .work');
+let selectedWork=0;
+function viewWork(index){
+  gallery.classList.remove('magnified');
+  one('#gallery-zoom').setAttribute('aria-pressed','false');
+  one('.gallery-canvas').scrollTo(0,0);
+  selectedWork=(index+works.length)%works.length;
+  const work=works[selectedWork];
+  const image=work.querySelector('img');
+  const link=work.querySelector('.work-go');
+  const destination=gallery.querySelector('.work-go');
+  one('#gallery-title').textContent=work.querySelector('h2').textContent;
+  one('#gallery-image').alt=image.alt;
+  one('#gallery-image').src=image.src;
+  one('#gallery-page').textContent=(selectedWork+1)+' / '+works.length;
+  destination.href=link.href;
+  destination.setAttribute('aria-label',link.getAttribute('aria-label'));
+  if(!gallery.open) gallery.showModal();
+}
+works.forEach((work,i)=>work.querySelector('.work-pic').addEventListener('click',()=>viewWork(i)));
+one('#gallery-prev').onclick=()=>viewWork(selectedWork-1);
+one('#gallery-next').onclick=()=>viewWork(selectedWork+1);
+gallery.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+    e.preventDefault();
+    viewWork(selectedWork+(e.key==='ArrowRight'?1:-1));
+  }
+});
+
+function zoomWork(event){
+  const canvas=one('.gallery-canvas'),image=one('#gallery-image');
+  const box=image.getBoundingClientRect();
+  const onImage=event.currentTarget===image;
+  const x=onImage?(event.clientX-box.left)/box.width:.5;
+  const y=onImage?(event.clientY-box.top)/box.height:.5;
+  const zoomed=gallery.classList.toggle('magnified');
+  one('#gallery-zoom').setAttribute('aria-pressed',String(zoomed));
+  canvas.scrollLeft=zoomed?image.clientWidth*x-canvas.clientWidth/2:0;
+  canvas.scrollTop=zoomed?image.clientHeight*y-canvas.clientHeight/2:0;
+}
+one('#gallery-zoom').onclick=zoomWork;
+one('#gallery-image').onclick=zoomWork;
