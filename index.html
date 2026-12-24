@@ -9,8 +9,9 @@
   <link rel="icon" type="image/svg+xml" href="assets/boussole.svg">
   <link rel="preload" href="fonts/CormorantGaramond_700Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="fonts/CormorantGaramond_700Bold_Italic.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="style.css?v=central1">
+  <script defer src="site.js?v=central1"></script>
+<script defer src="identite.js"></script>
 </head>
 <body>
 <a class="skip" href="#contenu">Accéder au contenu</a>
@@ -88,20 +89,20 @@
       <p>Un plan de voirie, un fichier de parcelles et une photographie aérienne décrivent parfois le même lieu. Un système d’information géographique (SIG) les réunit sur une carte que vos équipes peuvent interroger et mettre à jour.</p>
       <p>GEOFRANCESIG vous accompagne depuis l’inventaire de vos données jusqu’à la prise en main de vos outils. Nous réalisons vos cartes thématiques et adaptons les formations QGIS à votre métier.</p>
       <div class="signature">
-        <img src="assets/geofrancesig.png" alt="Logo GEOFRANCESIG" width="116" height="87">
+        <img data-gf-logo="fixe" src="assets/geofrancesig.png" alt="Logo GEOFRANCESIG" width="116" height="87">
         <div><strong>Un projet de cartographie ?</strong>
         <a href="#contact" class="text-link">Échanger sur vos besoins</a></div>
       </div>
     </div>
     <aside class="brochure presentation" aria-label="Présentation de GEOFRANCESIG">
         <button type="button" class="paper" data-view="presentation" aria-label="Agrandir le document « Présentation de GEOFRANCESIG »">
-          <img loading="lazy" src="docs/presentation.jpg" alt="Présentation de GEOFRANCESIG" width="1485" height="2100">
+          <img loading="lazy" src="assets/geofrancesig.png" data-cover="presentation" alt="Présentation de GEOFRANCESIG" width="1485" height="2100">
           <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 6 6M7.5 10.5h6M10.5 7.5v6"/></svg></span>
         </button>
         <div class="paper-caption"><span>Présentation de GEOFRANCESIG</span><small>PDF · 1 page</small></div>
         <div class="actions">
           <button type="button" class="btn" data-view="presentation"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 4.7v14c3-.8 7-.6 10 1.3 3-1.9 7-2.1 10-1.3v-14C19 4 15 4 12 6v14"/></svg>Lire la plaquette</button>
-          <a class="btn light" href="docs/presentation.pdf" download="GEOFRANCESIG-presentation.pdf"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>Télécharger</a>
+          <a class="btn light" href="presentation.pdf" download="GEOFRANCESIG-presentation.pdf"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>Télécharger</a>
         </div>
       </aside>
   </section>
@@ -118,13 +119,13 @@
     </div>
     <aside class="brochure collectivites" aria-label="La géomatique au service des collectivités">
         <button type="button" class="paper" data-view="collectivites" aria-label="Agrandir le document « La géomatique au service des collectivités »">
-          <img loading="lazy" src="docs/collectivites-1.jpg" alt="La géomatique au service des collectivités" width="1900" height="1344">
+          <img loading="lazy" src="assets/geofrancesig.png" data-cover="collectivites" alt="La géomatique au service des collectivités" width="1900" height="1344">
           <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 6 6M7.5 10.5h6M10.5 7.5v6"/></svg></span>
         </button>
         <div class="paper-caption"><span>La géomatique au service des collectivités</span><small>PDF · 5 pages</small></div>
         <div class="actions">
           <button type="button" class="btn" data-view="collectivites"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 4.7v14c3-.8 7-.6 10 1.3 3-1.9 7-2.1 10-1.3v-14C19 4 15 4 12 6v14"/></svg>Feuilleter</button>
-          <a class="btn light" href="docs/collectivites.pdf" download="GEOFRANCESIG-collectivites.pdf"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>Télécharger</a>
+          <a class="btn light" href="collectivites.pdf" download="GEOFRANCESIG-collectivites.pdf"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>Télécharger</a>
         </div>
       </aside>
   </section>
@@ -147,8 +148,8 @@
       <h1 id="titre-contact">Parlons de <em>votre projet</em></h1>
       <p class="intro">Quel territoire souhaitez-vous cartographier ? Indiquez-nous les données dont vous disposez et ce que vous aimeriez en faire.</p>
       <address>
-        <a href="tel:+33625163518"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8.2 3.2 10 7.7a1.4 1.4 0 0 1-.4 1.5l-1.7 1.6a15.4 15.4 0 0 0 5.3 5.3l1.6-1.7a1.4 1.4 0 0 1 1.5-.4l4.4 1.8a1.4 1.4 0 0 1 .8 1.6l-.6 2.9a1.6 1.6 0 0 1-1.7 1.2C10.7 20.7 3.3 13.3 2.5 4.8a1.6 1.6 0 0 1 1.2-1.7l2.9-.6a1.4 1.4 0 0 1 1.6.7Z"/></svg>06 25 16 35 18</a>
-        <a href="mailto:geofrancesig@hotmail.com"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="4.25" width="19" height="15.5" rx="1.8"/><path d="m3.3 5.3 8.7 7 8.7-7"/></svg>geofrancesig@hotmail.com</a>
+        <a data-gf-contact="tel" href="tel:+33625163518"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8.2 3.2 10 7.7a1.4 1.4 0 0 1-.4 1.5l-1.7 1.6a15.4 15.4 0 0 0 5.3 5.3l1.6-1.7a1.4 1.4 0 0 1 1.5-.4l4.4 1.8a1.4 1.4 0 0 1 .8 1.6l-.6 2.9a1.6 1.6 0 0 1-1.7 1.2C10.7 20.7 3.3 13.3 2.5 4.8a1.6 1.6 0 0 1 1.2-1.7l2.9-.6a1.4 1.4 0 0 1 1.6.7Z"/></svg>06 25 16 35 18</a>
+        <a data-gf-contact="email" href="mailto:geofrancesig@hotmail.com"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="4.25" width="19" height="15.5" rx="1.8"/><path d="m3.3 5.3 8.7 7 8.7-7"/></svg>geofrancesig@hotmail.com</a>
       </address>
     </div>
     <form id="contactform">
@@ -169,12 +170,12 @@
     <div><a href="#accueil" class="wordmark"><img width="44" height="44" src="assets/boussole.svg" alt=""><span>GEOFRANCE<b>SIG</b></span></a>
     <p>La géomatique au service de vos métiers</p></div>
     <div><h2>Documentation</h2>
-      <a href="docs/presentation.pdf" download="GEOFRANCESIG-presentation.pdf">Présentation de GEOFRANCESIG (PDF)</a>
-      <a href="docs/collectivites.pdf" download="GEOFRANCESIG-collectivites.pdf">Guide des collectivités (PDF)</a>
+      <a href="presentation.pdf" download="GEOFRANCESIG-presentation.pdf">Présentation de GEOFRANCESIG (PDF)</a>
+      <a href="collectivites.pdf" download="GEOFRANCESIG-collectivites.pdf">Guide des collectivités (PDF)</a>
     </div>
     <div><h2><a href="#contact">Nous contacter</a></h2>
-      <a href="mailto:geofrancesig@hotmail.com">geofrancesig@hotmail.com</a>
-      <a href="tel:+33625163518">06 25 16 35 18</a>
+      <a data-gf-contact="email" href="mailto:geofrancesig@hotmail.com">geofrancesig@hotmail.com</a>
+      <a data-gf-contact="tel" href="tel:+33625163518">06 25 16 35 18</a>
     </div>
   </div>
   <div class="shell fineprint"><span>© 2026 GEOFRANCESIG</span>
@@ -187,9 +188,9 @@
     <button id="motion" class="tool" aria-pressed="false" aria-label="Rotation du logo" title="Rotation du logo">Logo fixe</button>
     <form method="dialog"><button class="tool" aria-label="Fermer le document" autofocus><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button></form>
   </div>
-  <div class="sheet-view" tabindex="0" role="region" aria-label="Page du document">
+  <p id="pdf-status" role="status" hidden></p><div class="sheet-view" tabindex="0" role="region" aria-label="Page du document">
     <div class="page-frame">
-      <img alt="" id="sheet">
+      <img alt="" id="sheet"><div id="pdf-links"></div>
       <img alt="" id="moving-mark" hidden>
       <nav aria-label="Sommaire du guide" id="contents-nav" hidden>
         <button data-go="2" aria-label="Voirie et réseaux, page 2"></button>
@@ -221,7 +222,7 @@
   </div>
   <div class="info-body">
     <h3>GEOFRANCESIG</h3>
-    <p>6, allée des Vosges, 71200 Le Creusot<br><a href="mailto:geofrancesig@hotmail.com">geofrancesig@hotmail.com</a> · <a href="tel:+33625163518">06 25 16 35 18</a></p>
+    <p><span data-gf-agences>71200 LE CREUSOT · 34510 FLORENSAC</span><br><a data-gf-contact="email" href="mailto:geofrancesig@hotmail.com">geofrancesig@hotmail.com</a> · <a data-gf-contact="tel" href="tel:+33625163518">06 25 16 35 18</a></p>
     <h3>Contact et confidentialité</h3>
     <p>Le formulaire prépare un brouillon dans votre messagerie. Les champs saisis restent dans votre navigateur jusqu’à l’ouverture du brouillon ou la copie du texte. Le site ne comporte aucun outil de suivi publicitaire.</p>
     <h3>Illustrations</h3>

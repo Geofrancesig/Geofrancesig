@@ -274,7 +274,7 @@ dialog::backdrop{background:rgb(8 28 29 / .76)}
   .toolbar{padding-inline:1.1rem}
 }
 @media(max-width:365px){
-  .head-row .wordmark img{display:none}
+  .head-row .wordmark img{width:27px}.head-row .wordmark{gap:.22rem}.head-row{gap:.3rem}.head-row .quick{font-size:.73rem}
   .head-row .wordmark{font-size:1.12rem}
   .atlas .actions{gap:.45rem}
   .atlas .btn{padding-inline:.62rem;font-size:.875rem}
@@ -303,3 +303,10 @@ dialog::backdrop{background:rgb(8 28 29 / .76)}
 }
 .collectivites .paper{width:100%;container-type:inline-size}
 .paper>span:last-child{right:-.58rem;bottom:-.58rem}
+
+.paper img{width:100%;height:auto}.paper img[data-cover]:not(.ready){object-fit:contain;background:white;padding:13%}
+.paper img[data-cover=presentation]:not(.ready){aspect-ratio:210/297}
+.paper img[data-cover=collectivites]:not(.ready){aspect-ratio:297/210}
+#pdf-status{padding:.75rem;text-align:center}
+#pdf-links a{position:absolute;z-index:2;display:block}
+#pdf-links a:hover,#pdf-links a:focus-visible{outline:2px solid #deb67b}

@@ -70,6 +70,7 @@ document.addEventListener('click', e => {
     contactForm.elements.message.placeholder = topic ? 'Votre demande – ' + topic : '';
   }
   renderTab();
+  checkCover();
 });
 renderTab(false);
 window.addEventListener('scroll', () => {
@@ -94,6 +95,7 @@ const mark=one('#moving-mark');
 const motion=one('#motion');
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
 let rotating=!reduce.matches;
+mark.onerror=()=>{rotating=false;mark.hidden=true;motion.hidden=true};
 function setRotation(){
   motion.setAttribute('aria-pressed',String(rotating));
   motion.textContent=rotating ? 'Figer le logo' : 'Animer le logo';
@@ -125,25 +127,111 @@ function resizeDocument(keepPosition=false) {
   one('#bigger').disabled = zoom>=5;
   sheet.style.cursor=zoom===1?'zoom-in':'zoom-out';
 }
-function paintPage() {
-  const item=docs[current];
-  frame.dataset.doc=current;
-  one('#contents-nav').hidden=current!=='collectivites'||page!==1;
-  one('#back-to-contents').hidden=current!=='collectivites'||page===1;
-  sheet.alt='Page '+page+'. '+item.pages[page-1];
-  sheet.src='docs/'+current+(item.count===1?'':'-'+page)+'.jpg';
-  one('#counter').textContent=page+' / '+item.count;
-  one('#prev').disabled=page===1;
-  one('#next').disabled=page===item.count;
-  resizeDocument();
+// Le PDF publié est la seule source des aperçus et des pages du lecteur.
+const statusPDF=one('#pdf-status');
+let library,paintID=0;
+function getPDF(name){
+  const item=docs[name];
+  if(!item.source){
+    item.source=(async()=>{
+      const [api,response]=await Promise.all([
+        library ||= import('./pdfjs/pdf.min.mjs'),
+        fetch(name+'.pdf',{cache:'no-cache'})
+      ]);
+      if(!response.ok)throw Error('Document indisponible');
+      api.GlobalWorkerOptions.workerSrc=new URL('./pdfjs/pdf.worker.min.mjs',location.href).href;
+      const pdf=await api.getDocument({data:await response.arrayBuffer(),isEvalSupported:false,useSystemFonts:true}).promise;
+      item.count=pdf.numPages;
+      one('.brochure.'+name+' small').textContent='PDF · '+pdf.numPages+(pdf.numPages>1?' pages':' page');
+      return pdf;
+    })().catch(error=>{item.source=null;throw error});
+  }
+  return item.source;
 }
-sheet.onload=()=>resizeDocument();
+async function raster(name,num,width){
+  const pdf=await getPDF(name);
+  const p=await pdf.getPage(num);
+  const box=p.getViewport({scale:1});
+  const viewport=p.getViewport({scale:width/Math.max(box.width,box.height)});
+  const canvas=document.createElement('canvas');
+  canvas.width=Math.ceil(viewport.width);
+  canvas.height=Math.ceil(viewport.height);
+  await p.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
+  const src=canvas.toDataURL('image/jpeg',.92);
+  canvas.width=canvas.height=0;
+  return {src,p,box};
+}
+async function cover(name){
+  const img=one('[data-cover="'+name+'"]');
+  if(img.dataset.started)return;
+  img.dataset.started='1';
+  try{
+    const {src}=await raster(name,1,1000);
+    img.src=src;
+    img.classList.add('ready');
+  }catch{
+    delete img.dataset.started;
+    img.alt='Ouvrir le PDF';
+    one('.brochure.'+name+' small').textContent='Aperçu indisponible · PDF';
+  }
+}
+function checkCover(){
+  const name=location.hash.slice(1);
+  if(Object.hasOwn(docs,name))cover(name);
+}
+window.addEventListener('hashchange',checkCover);
+window.addEventListener('online',checkCover);
+checkCover();
+function addLinks(annotations,box){
+  const container=one('#pdf-links');
+  for(const a of annotations){
+    if(!a.url || !/^(https?:|tel:|mailto:)/i.test(a.url))continue;
+    const link=document.createElement('a');
+    link.href=a.url;link.target='_blank';link.rel='noopener';
+    link.setAttribute('aria-label',a.url.startsWith('https://geofrancesig.github.io/')?'Site GEOFRANCESIG':a.url);
+    const [x,y,r,b]=box.convertToViewportRectangle(a.rect);
+    Object.assign(link.style,{left:100*Math.min(x,r)/box.width+'%',top:100*Math.min(y,b)/box.height+'%',width:100*Math.abs(r-x)/box.width+'%',height:100*Math.abs(y-b)/box.height+'%'});
+    container.append(link);
+  }
+}
+async function paintPage(){
+  const id=++paintID,name=current,num=page,item=docs[name];
+  statusPDF.hidden=false;
+  statusPDF.textContent='Chargement du PDF…';
+  one('#pdf-links').replaceChildren();
+  frame.style.visibility='hidden';
+  one('#prev').disabled=one('#next').disabled=true;
+  try{
+    const {src,p,box}=await raster(name,num,2200);
+    const annotations=await p.getAnnotations();
+    if(id!==paintID)return;
+    frame.dataset.doc=name;
+    sheet.alt='Page '+num+'. '+(item.pages[num-1]||item.title);
+    sheet.src=src;
+    await sheet.decode();
+    if(id!==paintID)return;
+    addLinks(annotations,box);
+    one('#contents-nav').hidden=name!=='collectivites'||num!==1||item.count!==5;
+    one('#back-to-contents').hidden=name!=='collectivites'||num===1;
+    one('.paginator').hidden=item.count===1;
+    one('#counter').textContent=num+' / '+item.count;
+    one('#prev').disabled=num===1;
+    one('#next').disabled=num===item.count;
+    statusPDF.hidden=true;
+    frame.style.visibility='visible';
+    resizeDocument();
+  }catch{
+    if(id!==paintID)return;
+    statusPDF.textContent='Aperçu indisponible. Utilisez le bouton PDF pour télécharger la plaquette.';
+    one('#prev').disabled=num<=1;
+  }
+}
 all('[data-view]').forEach(button => button.onclick = () => {
   page=1;
   zoom=1;
   current=button.dataset.view;
   one('#reader-title').textContent=docs[current].title;
-  one('#getdoc').href='docs/'+current+'.pdf';
+  one('#getdoc').href=current+'.pdf';
   one('#getdoc').download='GEOFRANCESIG-'+current+'.pdf';
   one('.paginator').hidden=docs[current].count===1;
   reader.showModal();
@@ -180,13 +268,14 @@ all('dialog').forEach(dialog=>dialog.addEventListener('click',e=>{
 }));
 
 // Le brouillon ne quitte pas le navigateur avant l’ouverture de la messagerie.
-const email='geofrancesig@hotmail.com';
+const readEmail=()=>window.geofranceIdentite?.email || one('[data-gf-contact=email]').textContent;
 function draftText(){
   const data = new FormData(contactForm);
   return ['Bonjour,','',data.get('message').trim(),'',data.get('nom').trim(),data.get('email').trim()].join('\r\n');
 }
 contactForm.onsubmit=event=>{
   event.preventDefault();
+  const email=readEmail();
   const subject='Demande – '+(topic||'Projet de géomatique');
   notice.textContent='Si votre messagerie ne s’ouvre pas, copiez le texte et adressez-le à '+email+'.';
   location.href='mailto:'+email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(draftText());
