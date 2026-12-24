@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assainissement du Clunisois • Réalisations GEOFRANCESIG</title>
+<meta name="description" content="Dix jours de travail intensif pour intégrer les plans de récolement du Clunisois dans QGIS et repérer les données à vérifier sur le terrain.">
+<meta name="theme-color" content="#fcf9ef">
+<link rel="icon" href="assets/boussole.svg">
+<style>
+@font-face{font-family:Atlas;src:url('fonts/CormorantGaramond_700Bold.woff') format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:Atlas;src:url('fonts/CormorantGaramond_700Bold_Italic.woff') format('woff');font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:DMCluny;src:url('fonts/DMSans_400Regular.woff') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:DMCluny;src:url('fonts/DMSans_700Bold.woff') format('woff');font-weight:700;font-display:swap}
+:root{--ink:#112f33;--blue:#114947;--deep:#103f3f;--copper:#915924;--gold:#ab793c;--paper:#fbf8ef;--sheet:#f4eddc;--rule:#d8cab0;--type:Atlas,Georgia,serif;--head:88px;--gutter:6.25vw}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:var(--head);background:var(--paper)}
+body{margin:0;color:var(--ink);font:1rem/1.6 DMCluny,Georgia,serif;-webkit-font-smoothing:antialiased}
+::selection{background:#e8c994;color:#102f30}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:700 2rem/1.08 var(--type);text-wrap:balance}
+p{color:#344746}
+button,input,textarea{font:inherit;color:inherit}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{background:none;border:none;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+button:disabled{opacity:.42;cursor:default}
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex="0"]:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #bc7837;outline-offset:4px}
+[tabindex="-1"]:focus{outline:none}
+img{display:block;max-width:100%;height:auto}
+.icon{display:inline-block;width:1.28em;height:1.28em;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.shell{width:min(calc(100% - var(--gutter)*2),1370px);margin-inline:auto}
+.skip{position:fixed;left:1rem;top:1rem;background:white;padding:.75rem;transform:translateY(-200%);z-index:20}
+.skip:focus{transform:none}
+.masthead{position:sticky;top:0;z-index:10;background:#fcf9f0;border-bottom:1px solid #ae9061}
+.head-row{height:calc(var(--head) - 1px);display:flex;align-items:center;justify-content:space-between;gap:2rem}
+.wordmark{display:inline-flex;align-items:center;gap:.7rem;font:700 clamp(1.47rem,2.1vw,2.05rem)/1 var(--type);letter-spacing:-.043em;white-space:nowrap;flex-shrink:0}
+.wordmark img{width:clamp(46px,4.2vw,62px)}
+.wordmark b,h1 span{color:var(--copper)}
+#primary{display:flex;align-items:center;gap:clamp(20px,2.5vw,47px);font-size:clamp(.92rem,1.08vw,1.02rem)}
+#primary>a:not(.btn),.quick{position:relative;padding:.7rem 0;font-weight:700}
+#primary>a:not(.btn):after,.quick:after{content:"";position:absolute;bottom:2px;left:0;right:0;height:2px;transform:scaleX(0);background:var(--gold);transition:transform .18s ease-out}
+#primary>a:not(.btn):hover:after,#primary>a[aria-current]:not(.btn):after,.quick[aria-current]:after{transform:scaleX(1)}
+#primary a[aria-current]:not(.btn),.quick[aria-current]{color:var(--copper)}
+.menu-btn,.quick{display:none}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.7em;border:1px solid var(--deep);border-radius:5px;padding:0 1.55rem;min-height:3.25rem;font-weight:700;font-size:1rem;line-height:1.3;background:var(--deep);color:#fffdf6;transition:background .18s,color .18s,border-color .18s}
+.light{color:var(--deep);background:#fffbef90;border-color:#264c47}
+.btn:hover,.contact-btn[aria-current]{background:#22605b;border-color:#22605b;color:white}
+.btn.light:hover{background:#fffbef;color:var(--deep);border-color:#264c47}
+.contact-btn{min-height:2.8rem;padding:0 1.25rem;font-size:inherit;margin-left:clamp(.3rem,1.4vw,2rem)}
+/* La carte */
+.atlas{position:relative;isolation:isolate;background:#f6e8cc;overflow:hidden;border-bottom:1px solid #977545}
+.charted,.atlas:after{position:absolute;inset:0;z-index:-1;content:""}
+.charted{background:url('assets/clunisois.webp') center center/cover no-repeat}
+.atlas:after{background:linear-gradient(90deg,rgba(253,245,225,.49),rgba(253,245,225,.81) 13%,rgba(253,245,225,.84) 29%,rgba(253,245,225,.81) 39%,rgba(253,245,225,.48) 47%,rgba(253,245,225,0) 58%)}
+.atlas>.shell{min-height:clamp(505px,40.5vw,686px);display:flex;flex-direction:column;justify-content:center;align-items:start;padding-block:clamp(45px,4.4vw,79px)}
+.kicker{font-size:.8rem;line-height:1.35;letter-spacing:.18em;text-transform:uppercase;color:#855322;font-weight:700;display:flex;align-items:center;gap:1.16rem;margin:0 0 1.15rem;position:relative}
+.kicker:before{content:"";height:1px;width:43px;background:var(--gold)}
+.kicker:after{content:"";width:6px;height:6px;position:absolute;left:40px;background:var(--gold);transform:rotate(45deg)}
+.atlas h1{font-size:clamp(4.4rem,6.35vw,6.6rem);line-height:1.01;letter-spacing:-.044em}
+.atlas h1 em{display:block;color:var(--blue);margin-top:.065em;font-size:.696em;letter-spacing:-.04em;line-height:1.13}
+.intro{font-size:clamp(1.08rem,1.34vw,1.27rem);color:#253d3c;line-height:1.6}
+.atlas .intro{margin-top:1.42rem;max-width:min(36vw,530px);text-wrap:pretty}
+.atlas .actions{margin-top:2rem}
+/* Les expertises */
+.expert{padding:clamp(2.4rem,3.35vw,3.8rem) 0 4.65rem;scroll-margin-top:0}
+.ornate{display:flex;align-items:center;justify-content:center;gap:1.5rem;font-size:clamp(2.5rem,3.55vw,3.85rem);letter-spacing:-.04em}
+.ornate i{display:block;position:relative;width:clamp(3rem,7.3vw,8rem);height:1px;background:linear-gradient(to right,#b3864900,#af8247)}
+.ornate i:last-child{transform:rotate(180deg)}
+.ornate i:after{position:absolute;content:"";height:7px;width:7px;transform:rotate(45deg);right:0;top:-3px;background:var(--gold)}
+.subjects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:2rem}
+.subjects article{text-align:center;padding:0 clamp(1.2rem,2.75vw,3rem);position:relative}
+.subjects article+article:before{content:"";position:absolute;top:2%;bottom:4%;left:0;width:1px;background:linear-gradient(#b6915300,#d6bd94 14%,#d6bd94 88%,#d6bd9400)}
+.engraving{width:clamp(116px,9.3vw,158px);aspect-ratio:1;margin:0 auto 1.05rem;background:url(assets/instruments.webp) no-repeat 0 center/300% auto;mix-blend-mode:multiply;transition:transform .25s ease}
+.image-1{background-position:50% center}
+.image-2{background-position:100% center}
+.subjects article:hover .engraving{transform:translateY(-3px)}
+.subjects h3{font-size:clamp(1.65rem,2.22vw,2.25rem);letter-spacing:-.037em}
+.subjects p{margin:.8rem auto;max-width:42ch}
+
+html{scroll-behavior:smooth}
+#primary{gap:clamp(20px,2.4vw,48px)}
+.atlas .shell{min-height:clamp(500px,39vw,710px);padding-block:3.3rem}
+.atlas:after{background:linear-gradient(90deg,#fdf5e182,#fdf5e1dc 17%,#fdf5e1dc 32%,#fdf5e1d9 41%,#fdf5e100 58%)}
+.atlas h1{font-size:clamp(3.9rem,5.65vw,6.15rem)}
+.atlas h1 em{font-size:.87em;line-height:1;margin-top:0}
+.atlas .intro{max-width:min(38vw,570px);margin-top:1.25rem}
+.atlas .actions{margin-top:1.55rem}
+.effort{font:700 clamp(1.54rem,2.03vw,2.2rem)/1.12 var(--type);letter-spacing:-.028em;display:flex;align-items:center;gap:.56em;color:#784315;margin-top:1.25rem}
+.effort svg{width:1em;height:1em;stroke-width:1.55}
+.btn svg{width:1.15em}
+.ornate{text-align:center}
+.numbers{padding-block:clamp(2rem,3vw,3rem) 2.2rem}
+.numbers .ornate{font-size:clamp(2.1rem,3vw,3.15rem)}
+dl{margin:1.55rem 0 1.3rem;display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+dl div{display:flex;flex-direction:column-reverse;justify-content:end;align-items:center;gap:.38rem;position:relative}
+dl div+div:before{content:"";position:absolute;left:0;top:7%;height:90%;width:1px;background:linear-gradient(transparent,#c29f6a 20% 80%,transparent)}
+dd{margin:0;color:var(--blue);font:700 clamp(2.7rem,4vw,4.7rem)/1 var(--type);font-variant-numeric:lining-nums;letter-spacing:-.04em}
+dl div:first-child dd{color:var(--copper)}
+dt{font-weight:700;font-size:clamp(.97rem,1.25vw,1.19rem)}
+.note{font-size:.9rem;text-align:center;color:#515e59;text-wrap:pretty}
+.method{background:#f5efdf;border-block:1px solid var(--rule)}
+.expert{padding:3.5rem 0 3rem}
+.subjects h3{line-height:1.14}
+.subjects p{text-wrap:pretty}
+.engraving{width:clamp(139px,12vw,198px)}
+.stories{display:grid;grid-template-columns:.87fr 1.13fr;gap:7%;padding-block:clamp(3rem,5.3vw,6.3rem)}
+.stories h2,footer h2{font-size:clamp(2.6rem,3.6vw,4.1rem);letter-spacing:-.04em;line-height:1.03}
+.stories em{color:var(--blue)}
+.stories .intro{margin-top:1.3rem;font-size:1.07rem;max-width:48ch}
+details{border-bottom:1px solid var(--rule)}
+details:first-child{border-top:1px solid var(--rule)}
+summary{cursor:pointer;list-style:none;padding:1.15rem 2rem 1.15rem 0;font:700 clamp(1.38rem,1.9vw,1.95rem)/1.18 var(--type);position:relative;letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}
+summary:after,summary:before{position:absolute;content:'';right:2px;top:50%;width:16px;height:2px;background:var(--copper)}
+summary:before{transform:rotate(90deg)}
+details[open] summary:before{display:none}
+summary:hover,details[open] summary{color:var(--copper)}
+details p{padding:0 2.1rem 1.3rem 0;text-wrap:pretty}
+footer{background:#123a3a;color:#fff8e9;border-top:3px double #ccae76}
+.invite{display:flex;justify-content:space-between;align-items:center;gap:2rem;padding-block:3.5rem}
+footer .kicker{color:#ebc591}
+footer p{color:#fff8e9;margin-top:1rem}
+footer .btn,footer .btn:hover{color:var(--deep);background:#fff8e9;white-space:nowrap}
+footer .btn:hover{background:#ebd4ad}
+.foot{border-top:1px solid #d5bf8f54;padding-block:1.4rem;display:flex;align-items:center;justify-content:space-between;gap:1.25rem;flex-wrap:wrap;font-size:.95rem}
+.foot a:hover{text-decoration:underline;text-underline-offset:5px}
+.foot .wordmark{font-size:1.5rem;gap:.55rem}
+.foot .wordmark img{width:40px;filter:brightness(0) invert(93%) sepia(43%) saturate(238%) hue-rotate(337deg)}
+.foot .wordmark b{color:#deb67b}
+@media(min-width:1650px){.atlas .shell{padding-block:5vw}.atlas:after{background:linear-gradient(90deg,#fdf5e18f,#fdf5e1ed 34%,#fdf5e1b5 44%,transparent 57%)}}
+@media(max-width:1170px){:root{--gutter:4vw;--head:76px}.head-row{gap:1rem}#primary{gap:1.6vw}.contact-btn{margin:0;padding:0 1rem}.atlas .intro{max-width:42vw}.atlas h1{font-size:6.25vw}.atlas .shell{min-height:470px}.atlas:after{background:linear-gradient(90deg,#fdf5e1a1,#fdf5e1ea 24%,#fdf5e1e6 44%,transparent 60%)}.atlas .actions .btn{padding-inline:1.1rem}.charted{background-position:59% center}.kicker{font-size:.74rem;letter-spacing:.14em}}
+@media(max-width:960px){:root{--head:68px;--gutter:5vw}.wordmark{gap:.42rem}.menu-btn{display:flex;padding:.6rem;align-items:center;gap:.5rem;font-weight:bold}.menu-btn .icon{width:24px;height:24px}#primary{display:none;position:absolute;inset:100% 0 auto;padding:1rem var(--gutter) 1.55rem;background:#fcf9f0;border-block:1px solid var(--rule);box-shadow:0 10px 15px #112f331a;flex-direction:column;align-items:start;gap:.22rem}#primary.show{display:flex}.contact-btn{margin-top:.7rem}.atlas h1{font-size:7vw}.atlas .intro{max-width:48vw;font-size:1.03rem}.atlas .shell{padding-block:2.5rem;min-height:450px}.atlas:after{background:linear-gradient(90deg,#fdf5e1d1,#fdf5e1ed 30%,#fdf5e1eb 49%,transparent 69%)}.charted{background-position:54% center}.atlas .btn{font-size:.93rem;min-height:2.9rem}.atlas .actions{gap:.65rem}.stories{gap:5%}.stories .intro{font-size:1rem}.subjects article{padding-inline:.95rem}.subjects p{font-size:.94rem}.foot .wordmark{width:100%}}
+@media(max-width:760px){.atlas .shell{padding:2.35rem 0 0;min-height:0}.atlas{display:flex;flex-direction:column;background:#fcf3de}.atlas:after{display:none}.charted{position:relative;order:2;z-index:0;height:clamp(186px,51vw,320px);background-position:86% 54%;background-size:150% auto;mask-image:linear-gradient(to bottom,transparent,#000 25%);margin-top:.25rem}.atlas h1{font-size:clamp(2.8rem,11.1vw,4.5rem)}.atlas .intro{max-width:36rem;margin-top:1rem}.atlas .actions,.effort{margin-top:1.1rem}.kicker{font-size:.69rem;letter-spacing:.11em;margin-bottom:.95rem;gap:.85rem}.kicker:before{width:25px}.kicker:after{left:23px;width:5px;height:5px}.ornate{font-size:2.18rem;gap:.7rem}.ornate i{flex:1;max-width:3.5rem;min-width:1rem}.numbers .ornate{font-size:2rem}dl{grid-template-columns:1fr 1fr;gap:1.6rem 0}dl div:nth-child(3):before{display:none}dt{font-size:.94rem}.expert{padding:2.55rem 0}.subjects{grid-template-columns:1fr;gap:1.6rem;margin-top:1.6rem}.subjects article+article:before{display:none}.subjects p{font-size:1rem;margin-bottom:0}.engraving{margin-bottom:.55rem}.stories{display:block}.stories h2,footer h2{font-size:2.45rem}.stories .intro{max-width:none;margin:1.1rem 0 1.75rem}.invite,.foot{flex-direction:column;align-items:start;gap:1.2rem}.invite{padding-block:2.7rem}.foot{gap:.8rem;padding-bottom:2rem}}
+@media(max-width:415px){.wordmark{font-size:1.27rem}.wordmark img{width:39px}.menu-btn{font-size:.87rem;padding:.3rem}.atlas .btn{padding-inline:.85rem;font-size:.88rem}.effort{font-size:1.37rem}.atlas .actions{gap:.5rem}.kicker{letter-spacing:.075em}.numbers .ornate{font-size:1.78rem}.ornate i{min-width:.48rem}dt{font-size:.86rem}dd{font-size:2.35rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.effort{font-variant-numeric:lining-nums}
+@media(max-width:365px){.atlas .kicker{letter-spacing:.03em;font-size:.62rem}.atlas .actions .btn{font-size:.8rem;padding-inline:.65rem}.atlas .actions{gap:.4rem}}
+</style>
+</head>
+<body>
+<a href="#mission" class="skip">Accéder au contenu</a>
+<header class="masthead">
+<div class="shell head-row">
+<a class="wordmark" href="./#realisations" aria-label="GEOFRANCESIG, retour aux réalisations"><img src="assets/boussole.svg" alt=""><span>GEOFRANCE<b>SIG</b></span></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="primary">Menu<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<nav id="primary" aria-label="Navigation dans la réalisation">
+<a href="#mission" aria-current="location">La mission</a><a href="#chiffres">Chiffres clés</a><a href="#methode">Notre méthode</a><a href="#exemples">Cas concrets</a>
+<a href="#contact" class="btn contact-btn"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="4.25" width="19" height="15.5" rx="1.8"/><path d="m3.3 5.3 8.7 7 8.7-7"/></svg>Nous contacter</a>
+</nav></div>
+</header>
+<main>
+<section id="mission" class="atlas">
+<div class="charted" role="img" aria-label="Gravure d’illustration inspirée des paysages du Clunisois"></div>
+<div class="shell">
+<p class="kicker">Réalisation &nbsp;·&nbsp; Saône-et-Loire (71)</p>
+<h1>Assainissement <em>du Clunisois</em></h1>
+<p class="intro">Pour la Communauté de communes du Clunisois, GEOFRANCESIG a repris les plans de récolement et regroupé les données du réseau d’assainissement dans une base consultable sous QGIS.</p>
+<p class="effort"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h2m2 0h2m2 0h2M7 17h2m2 0h2"/></svg>10 jours de travail intensif</p>
+<div class="actions"><a href="#methode" class="btn">Voir la démarche <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a><a href="#exemples" class="btn light">Cas concrets</a></div>
+</div></section>
+<section class="numbers shell" id="chiffres">
+<h2 class="ornate"><i></i>La base en chiffres<i></i></h2>
+<dl>
+<div><dt>Enregistrements</dt><dd>17 282</dd></div>
+<div><dt>Canalisations</dt><dd>8 627</dd></div>
+<div><dt>Ouvrages</dt><dd>8 640</dd></div>
+<div><dt>Appareillages</dt><dd>15</dd></div>
+</dl>
+<p class="note">Répartition des enregistrements dans les trois tables du GeoPackage RAEPA, avant vérification des équipements sur le terrain.</p>
+</section>
+<section class="method" id="methode">
+<div class="shell expert">
+<h2 class="ornate"><i></i>Des plans au SIG<i></i></h2>
+<div class="subjects">
+<article><div class="engraving image-2" aria-hidden="true"></div><h3>Caler les plans</h3><p>Nous avons comparé les plans PDF, les dessins techniques et les fichiers SIG. Lorsque leurs coordonnées étaient absentes ou décalées, nous avons recalé les tracés à partir des repères disponibles.</p></article>
+<article><div class="engraving image-1" aria-hidden="true"></div><h3>Structurer les données</h3><p>Nous avons organisé les données selon le modèle RAEPA, généré les identifiants et calculé les longueurs des tronçons. Dans QGIS, les agents peuvent ainsi retrouver les caractéristiques d’un tronçon avant une intervention.</p></article>
+<article><div class="engraving image-0" aria-hidden="true"></div><h3>Préparer les contrôles</h3><p>Les comptes rendus signalent les positions incertaines, les diamètres à confirmer et les valeurs renseignées par défaut. Les techniciens peuvent ainsi cibler leurs vérifications sur le terrain.</p></article>
+</div></div></section>
+<section class="stories shell" id="exemples">
+<div><p class="kicker">D’après les comptes rendus</p><h2>Un traitement adapté <em>à chaque plan</em></h2><p class="intro">Un tracé visible sur un plan peut manquer dans l’inventaire. À l’inverse, un fichier bien renseigné peut placer le réseau au mauvais endroit. Voici comment nous avons traité ces écarts.</p></div>
+<div>
+<details open><summary>Cluny · Gué Marion</summary><p>Une canalisation figurait sur le dessin technique sans référence dans l’inventaire. Nous avons intégré son tracé et signalé la nécessité de vérifier sa présence sur le terrain.</p></details>
+<details><summary>Blanot · La Chèvrerie</summary><p>Les fichiers fournis reprenaient déjà une partie du modèle RAEPA. Nous avons corrigé le système de coordonnées, récupéré les matériaux indiqués et créé un fichier de symboles pour faciliter la lecture de la carte.</p></details>
+<details><summary>Salornay-sur-Guye · Rue Ravarys</summary><p>Après conversion du plan PDF en DXF, nous avons ajusté le tracé manuellement et calculé la longueur du tronçon. Le compte rendu précise que sa position reste approximative.</p></details>
+<details><summary>Taizé · Réseau d’eaux usées</summary><p>Les fichiers regroupaient l’eau potable et les eaux usées. Nous avons isolé le réseau d’eaux usées et signalé les identifiants amont et aval à vérifier entre les fiches des ouvrages et celles des canalisations.</p></details>
+</div>
+</section>
+</main>
+<footer id="contact"><div class="shell">
+<div class="invite"><div><p class="kicker">Votre collectivité</p><h2>Et sur votre territoire ?</h2><p>Nous adaptons cette démarche à vos plans et aux besoins de vos équipes.<br>Faites-nous part de vos souhaits.</p></div>
+<a class="btn" href="mailto:geofrancesig@hotmail.com?subject=Projet%20SIG%20assainissement">Parlons de votre projet <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+<div class="foot">
+<a class="wordmark" href="./#realisations" aria-label="GEOFRANCESIG, retour aux réalisations"><img src="assets/boussole.svg" alt=""><span>GEOFRANCE<b>SIG</b></span></a>
+<a href="tel:+33625161518">06 25 16 35 18</a><a href="mailto:geofrancesig@hotmail.com">geofrancesig@hotmail.com</a><a href="./#realisations">Toutes les réalisations</a><a href="#mission">Haut de page ↑</a>
+</div></div></footer>
+<script>
+const menu=document.querySelector('.menu-btn'),nav=document.querySelector('#primary');
+function toggle(open){nav.classList.toggle('show',open);menu.setAttribute('aria-expanded',String(open))}
+menu.onclick=()=>toggle(!nav.classList.contains('show'));
+document.addEventListener('click',event=>{if(!menu.contains(event.target))toggle(false)});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav.classList.contains('show')){toggle(false);menu.focus()}});
+const links=Array.from(nav.children), sections=links.map(a=>document.querySelector(a.hash));
+function highlight(){
+ let index=sections.reduce((selected,section,i)=>section.getBoundingClientRect().top<=document.querySelector('header').offsetHeight+40?i:selected,0);
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-3)index=sections.length-1;
+ links.forEach((a,i)=>{if(i===index)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+window.addEventListener('scroll',highlight,{passive:true});window.addEventListener('resize',highlight);highlight();
+</script>
+</body></html>

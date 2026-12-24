@@ -317,6 +317,7 @@ function viewWork(index){
   one('#gallery-image').src=image.src;
   one('#gallery-page').textContent=(selectedWork+1)+' / '+works.length;
   destination.href=link.href;
+  destination.firstChild.textContent=link.firstChild.textContent;
   destination.setAttribute('aria-label',link.getAttribute('aria-label'));
   if(!gallery.open) gallery.showModal();
 }
